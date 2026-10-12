@@ -971,6 +971,7 @@ app.delete('/rooms/:roomId', requireEngineAuth, (req, res) => {
 // ============================================================================
 
 const PORT = Number(process.env.ENGINE_RUNNER_PORT ?? 3001);
+const HOST = process.env.ENGINE_RUNNER_HOST ?? '0.0.0.0';
 const restored = loadPersistedRooms();
 if (restored > 0) console.log(`${restored} sala(s) restauradas desde disco`);
 // Sin middleware de error, un JSON malformado devolvía la página HTML por
@@ -1000,8 +1001,8 @@ const isMain = process.argv[1] !== undefined
   && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;
 
 if (isMain) {
-  const server = app.listen(PORT, () => {
-    console.log(`engine-runner listening on port ${PORT}`);
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`engine-runner listening on ${HOST}:${PORT}`);
   });
 
   function shutdown(signal: string): void {
