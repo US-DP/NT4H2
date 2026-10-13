@@ -188,10 +188,21 @@ async function _refreshNow(): Promise<string | null> {
     }
     return null;
   }
-  const body = (await res.json()) as AuthTokens;
+  let body: AuthTokens;
+  try {
+    body = (await res.json()) as AuthTokens;
+  } catch {
+    return null; // 200 con body no-JSON: transitorio, sesión intacta
+  }
   const userRaw = await _getItem(K_USER);
+  let user: AuthUser | null = null;
   if (userRaw) {
-    await persistSession(body, JSON.parse(userRaw) as AuthUser);
+    // user JSON corrupto no debe tirar el refresh: persistir los
+    // tokens nuevos igualmente — si no, el bucle queda roto.
+    try { user = JSON.parse(userRaw) as AuthUser; } catch { /* degradar */ }
+  }
+  if (user) {
+    await persistSession(body, user);
   } else {
     await Promise.all([_setItem(K_ACCESS, body.access), _setItem(K_REFRESH, body.refresh)]);
   }
