@@ -7,6 +7,7 @@
 
 import { View, Pressable, Text, StyleSheet } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
+import { useColors } from '../../lib/useTheme';
 
 export interface AppSliderProps {
   value: number;
@@ -27,12 +28,15 @@ export function AppSlider({
   minimumValue = 0,
   maximumValue = 100,
   step = 5,
-  minimumTrackTintColor = '#f1c40f',
-  maximumTrackTintColor = '#2e2e4a',
+  minimumTrackTintColor,
+  maximumTrackTintColor,
   style,
   accessibilityLabel,
   accessibilityValueText,
 }: AppSliderProps) {
+  const c = useColors();
+  const minTint = minimumTrackTintColor ?? c.accent;
+  const maxTint = maximumTrackTintColor ?? c.border;
   const clamp = (v: number) => Math.min(maximumValue, Math.max(minimumValue, v));
   const range = maximumValue - minimumValue;
   const pct = range > 0 ? ((value - minimumValue) / range) * 100 : 0;
@@ -40,15 +44,15 @@ export function AppSlider({
   return (
     <View style={[styles.row, style]}>
       <Pressable
-        style={styles.stepBtn}
+        style={[styles.stepBtn, { backgroundColor: c.surfaceRaised }]}
         onPress={() => onValueChange(clamp(value - step))}
         accessibilityRole="button"
         accessibilityLabel={`Reducir ${accessibilityLabel ?? 'valor'}`}
       >
-        <Text style={styles.stepText}>−</Text>
+        <Text style={[styles.stepText, { color: c.text }]}>−</Text>
       </Pressable>
       <Pressable
-        style={[styles.track, { backgroundColor: maximumTrackTintColor }]}
+        style={[styles.track, { backgroundColor: maxTint }]}
         onPress={(e) => {
           // Posición del toque sobre la pista → valor
           const target = e.target as unknown as HTMLElement;
@@ -62,16 +66,16 @@ export function AppSlider({
         accessibilityLabel={accessibilityLabel}
         accessibilityValue={{ text: accessibilityValueText }}
       >
-        <View style={[styles.fill, { width: `${pct}%`, backgroundColor: minimumTrackTintColor }]} />
+        <View style={[styles.fill, { width: `${pct}%`, backgroundColor: minTint }]} />
         <View style={[styles.thumb, { left: `${pct}%` }]} />
       </Pressable>
       <Pressable
-        style={styles.stepBtn}
+        style={[styles.stepBtn, { backgroundColor: c.surfaceRaised }]}
         onPress={() => onValueChange(clamp(value + step))}
         accessibilityRole="button"
         accessibilityLabel={`Aumentar ${accessibilityLabel ?? 'valor'}`}
       >
-        <Text style={styles.stepText}>+</Text>
+        <Text style={[styles.stepText, { color: c.text }]}>+</Text>
       </Pressable>
     </View>
   );
@@ -96,7 +100,6 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#232340',
   },
-  stepText: { color: '#f0f2f5', fontSize: 18, fontWeight: 'bold' },
+  stepText: { fontSize: 18, fontWeight: 'bold' },
 });

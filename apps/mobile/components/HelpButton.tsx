@@ -40,7 +40,7 @@ const createStyles = (c: Colors, fs: (n: number) => number) => StyleSheet.create
     alignItems: 'center',
   },
   text: {
-    color: '#ffffff',
+    color: c.textOnStatus,
     fontSize: fs(fontSize.section),
     fontWeight: 'bold',
   },

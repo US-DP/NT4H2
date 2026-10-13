@@ -269,7 +269,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.accentDim,
   },
   badgeText: {
-    color: '#fff',
+    color: colors.textOnStatus,
     fontWeight: 'bold',
     fontSize: 13,
     textShadowColor: '#000',
@@ -359,13 +359,13 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   placeholderText: {
-    color: '#fff',
+    color: colors.textOnStatus,
     fontSize: 10,
     opacity: 0.7,
     marginBottom: 4,
   },
   placeholderName: {
-    color: '#fff',
+    color: colors.textOnStatus,
     fontWeight: 'bold',
     fontSize: 12,
     textAlign: 'center',

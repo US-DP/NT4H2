@@ -10,12 +10,18 @@ import {
   Canvas, Circle, RadialGradient, SweepGradient, BlurMask, vec,
 } from '@shopify/react-native-skia';
 import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated';
+import { useColors } from '../../lib/useTheme';
 
 interface Props {
   size?: number;
 }
 
+/** '#rrggbb' + alfa → 'rgba(r,g,b,a)' para los gradientes Skia */
+const hexA = (hex: string, a: number) =>
+  `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+
 export default function CardGlowSkia({ size = 340 }: Props) {
+  const tc = useColors();
   const opacity = useSharedValue(0.5);
   opacity.value = withRepeat(
     withTiming(1, { duration: 1400, easing: Easing.inOut(Easing.quad) }),
@@ -33,7 +39,7 @@ export default function CardGlowSkia({ size = 340 }: Props) {
         <Circle cx={c.x} cy={c.y} r={size * 0.44}>
           <SweepGradient
             c={c}
-            colors={['transparent', '#f1c40f', '#ffe98a', 'transparent']}
+            colors={['transparent', tc.accent, '#ffe98a', 'transparent']}
           />
           <BlurMask blur={10} style="normal" />
         </Circle>
@@ -42,7 +48,7 @@ export default function CardGlowSkia({ size = 340 }: Props) {
           <RadialGradient
             c={c}
             r={size * 0.46}
-            colors={['rgba(241,196,15,0.4)', 'rgba(241,196,15,0.12)', 'transparent']}
+            colors={[hexA(tc.accent, 0.4), hexA(tc.accent, 0.12), 'transparent']}
           />
         </Circle>
       </Canvas>

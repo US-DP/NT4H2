@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { loadCatalog } from '@nt4h/catalog';
 import { cardImage } from '../store/cardImage';
 import { useColors, useFs } from '../lib/useTheme';
-import { spacing, radius, fontSize } from '../lib/theme';
+import { colors, spacing, radius, fontSize } from '../lib/theme';
 
 interface AnatomyPart {
   /** Posición relativa sobre la imagen (0-1) */
@@ -225,9 +225,9 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#f1c40f', // sobrescrito inline con c.accent en cada uso
+    backgroundColor: colors.accent, // sobrescrito inline con c.accent en cada uso
     borderWidth: 2,
-    borderColor: '#1a1a2e',
+    borderColor: colors.textOnAccent,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -241,7 +241,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   calloutText: {
-    color: '#1a1a2e',
+    color: colors.textOnAccent,
     fontSize: 11,
     fontWeight: '800',
   },

@@ -7,8 +7,10 @@
 
 import { StyleSheet } from 'react-native';
 import Animated, { useSharedValue, useAnimatedStyle, withRepeat, withTiming, Easing } from 'react-native-reanimated';
+import { useColors } from '../../lib/useTheme';
 
 export function CardGlowFallback({ size = 340 }: { size?: number }) {
+  const c = useColors();
   const opacity = useSharedValue(0.35);
   opacity.value = withRepeat(
     withTiming(0.7, { duration: 1500, easing: Easing.inOut(Easing.quad) }),
@@ -26,6 +28,7 @@ export function CardGlowFallback({ size = 340 }: { size?: number }) {
           height: size,
           borderRadius: size / 2,
           shadowRadius: size / 4,
+          shadowColor: c.accent,
         },
         style,
       ]}
@@ -36,7 +39,6 @@ export function CardGlowFallback({ size = 340 }: { size?: number }) {
 const styles = StyleSheet.create({
   glow: {
     backgroundColor: 'transparent',
-    shadowColor: '#f1c40f',
     shadowOpacity: 0.8,
     shadowOffset: { width: 0, height: 0 },
     elevation: 8,

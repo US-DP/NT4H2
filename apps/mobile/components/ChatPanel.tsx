@@ -308,7 +308,7 @@ const createStyles = (c: Colors) => StyleSheet.create({
     paddingVertical: 2,
   },
   unreadText: {
-    color: '#fff',
+    color: c.textOnStatus,
     fontSize: 11,
     fontWeight: 'bold',
   },

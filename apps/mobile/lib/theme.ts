@@ -37,6 +37,10 @@ export const colors = {
 
   // Texto funcional
   textOnAccent: '#1a1a2e',
+  /** Texto sobre colores semánticos saturados (badges, botón danger).
+   *  Las paletas remapeadas lo invierten: sus semánticos son claros
+   *  y el blanco pierde el contraste. */
+  textOnStatus: '#ffffff',
   textDisabled: '#4b5563',
   textLink: '#3498db',
   textDanger: '#e74c3c',
@@ -203,6 +207,7 @@ const HIGH_CONTRAST: Colors = {
 
   // Texto funcional (contraste reforzado)
   textOnAccent: '#000000',
+  textOnStatus: '#000000',
   textDisabled: '#808080',
   textLink: '#5ec8f8',
   textDanger: '#ff6b5e',
@@ -258,6 +263,7 @@ const MONOCHROME: Colors = {
 
   // Todo funcional en escala de grises
   textOnAccent: '#1a1a1a',
+  textOnStatus: '#1a1a1a',
   textDisabled: '#4a4a4a',
   textLink: '#b0b0b0',
   textDanger: '#f0f0f0',
@@ -297,6 +303,7 @@ const PROTANOPIA: Colors = {
   success: '#56b4e9', successPressed: '#3a93c8',
   warning: '#f0e442',
   // Remapeos coherentes: peligro→naranja, éxito→azul
+  textOnStatus: '#1a1a2e',
   textDanger: '#e69f00',
   textWarning: '#f0e442',
   borderDanger: '#e69f00',
@@ -312,6 +319,7 @@ const DEUTERANOPIA: Colors = {
   danger: '#e69f00', dangerPressed: '#c78a00',
   success: '#56b4e9', successPressed: '#3a93c8',
   warning: '#f0e442',
+  textOnStatus: '#1a1a2e',
   textDanger: '#e69f00',
   textWarning: '#f0e442',
   borderDanger: '#e69f00',
@@ -328,6 +336,7 @@ const TRITANOPIA: Colors = {
   success: '#0072b2', successPressed: '#005a8f',
   warning: '#cc79a7',
   // Remapeos coherentes: peligro→rojo-verdoso, éxito→azul
+  textOnStatus: '#1a1a2e',
   textDanger: '#d55e00',
   textWarning: '#cc79a7',
   borderDanger: '#d55e00',

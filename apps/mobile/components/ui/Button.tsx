@@ -34,10 +34,10 @@ function makePalettes(c: Colors) {
       danger: c.dangerPressed,
     } as Record<Variant, string>,
     FG: {
-      primary: '#1a1a2e',
+      primary: c.textOnAccent,
       secondary: c.text,
       ghost: c.textMuted,
-      danger: '#fff',
+      danger: c.textOnStatus,
     } as Record<Variant, string>,
   };
 }
