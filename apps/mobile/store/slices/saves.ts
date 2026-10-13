@@ -561,11 +561,17 @@ export const createSavesSlice: StateCreator<GameStore, [['zustand/immer', never]
   },
 
   loadTrashedGames: () => {
-    void purgeExpiredTrash().then((trash) => {
-      set((state) => {
-        state.trashedGames = trash;
-      });
-    });
+    // si el purge falla al escribir (storage lleno), mostrar la
+    // papelera sin depurar — antes el .then se saltaba y la lista
+    // quedaba sin cargar en silencio
+    void purgeExpiredTrash()
+      .catch(() => readTrashedGames())
+      .then((trash) => {
+        set((state) => {
+          state.trashedGames = trash;
+        });
+      })
+      .catch(() => {});
   },
 
   restoreTrashedGame: (id: string) => {

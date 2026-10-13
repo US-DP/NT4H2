@@ -760,7 +760,7 @@ export default function RoomScreen() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       toast.show(t(origin ? 'room.linkCopied' : 'room.codeCopied'));
-    });
+    }).catch(() => toast.show(t('room.copyFailed')));
   };
 
   const copyRoomCode = () => {
@@ -768,7 +768,7 @@ export default function RoomScreen() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       toast.show(t('room.codeCopied'));
-    });
+    }).catch(() => toast.show(t('room.copyFailed')));
   };
 
   // Sala en curso: los miembros reingresan como jugadores; el resto puede
