@@ -41,6 +41,25 @@ export const useAuth = create<AuthState>((set, get) => {
   hydrate: async () => {
     const session = await loadSession();
     if (!session) {
+      // SSO de borde (Authelia): nginx fija X-Remote-User tras el portal y
+      // /api/v1/auth/sso/ devuelve tokens sin formulario. Sin header (app
+      // nativa, dominio sin gatear) da no-2xx y se queda en 'guest'.
+      try {
+        const res = await fetchWithTimeout(`${API_BASE.replace(/\/api$/, '')}/api/v1/auth/sso/`);
+        if (res.ok) {
+          const body = (await res.json()) as { user: AuthUser; tokens: { access: string; refresh: string } };
+          await persistSession(body.tokens, body.user);
+          set({
+            status: 'authed',
+            user: body.user,
+            access: body.tokens.access,
+            refresh: body.tokens.refresh,
+          });
+          return;
+        }
+      } catch {
+        /* sin SSO: flujo normal de invitado */
+      }
       set({ status: 'guest' });
       return;
     }

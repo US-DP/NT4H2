@@ -9,9 +9,11 @@ from .views import (
     PlayerStatisticsView,
     RefreshView,
     RegisterView,
+    SSOView,
 )
 
 urlpatterns = [
+    path("auth/sso/", SSOView.as_view(), name="auth-sso"),
     path("auth/register/", RegisterView.as_view(), name="auth-register"),
     path("auth/login/", LoginView.as_view(), name="auth-login"),
     path("auth/refresh/", RefreshView.as_view(), name="auth-refresh"),

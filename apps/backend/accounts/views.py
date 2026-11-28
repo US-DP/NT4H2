@@ -70,6 +70,38 @@ class RegisterView(APIView):
         return JsonResponse({"user": UserSerializer(user).data, "tokens": _tokens_for(user)}, status=201)
 
 
+@method_decorator(csrf_exempt, name="dispatch")
+class SSOView(APIView):
+    """GET /api/v1/auth/sso — login por proxy SSO (Authelia).
+
+    nginx valida la sesión SSO y fija ``X-Remote-User``; el backend solo es
+    alcanzable por loopback. Devuelve el mismo {user, tokens} que el
+    register para que el SPA entre sin ver el formulario.
+    """
+
+    authentication_classes = ()
+    permission_classes = ()
+
+    def get(self, request):
+        username = request.META.get("HTTP_X_REMOTE_USER", "").strip()
+        if not username:
+            return JsonResponse({"error": "no sso identity"}, status=404)
+        # nginx también propaga el email del directorio Authelia —
+        # la identidad es la misma en todas las apps del entorno.
+        email = request.META.get("HTTP_X_REMOTE_EMAIL", "").strip() or f"{username}@sso.local"
+        user, created = User.objects.get_or_create(
+            display_name=username,
+            defaults={
+                "email": email,
+                "is_active": True,
+            },
+        )
+        if not created and user.email.endswith("@sso.local") and email != user.email:
+            user.email = email
+            user.save(update_fields=["email"])
+        return JsonResponse({"user": UserSerializer(user).data, "tokens": _tokens_for(user)})
+
+
 class LoginView(TokenObtainPairView):
     """POST /api/v1/auth/login — {email, password} → {access, refresh}."""
 
